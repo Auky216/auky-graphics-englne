@@ -25,6 +25,22 @@ void pintarPixelRojo(int x,int y){
 
 }
 
+void pintarLineaHorizontal(int x1,int x2,int y){
+    if (x1 >= ANCHO)
+        throw "Fuera de Rango X1";
+    if (x2 >= ANCHO)
+        throw "Fuera de Rango X2";
+
+    if (y >= LARGO)
+        throw "Fuera de Rango Y";
+
+    int indice;
+    for(int i = x1; i < x2; i++){
+        indice = y * ANCHO + i;
+        pantalla[indice] = Color{255,0,0};
+    }
+}
+
 void renderizar() {
     cout << "P3\n";
     cout << ANCHO << " " << LARGO << "\n";
@@ -38,10 +54,14 @@ void renderizar() {
 }
 
 int main() {
-
+    /*
     for (int i = 0; i < LARGO; i++) {
         pintarPixelRojo(i, i);
     }
+    
+    
+    */
+    pintarLineaHorizontal(200,1000,360);
 
     renderizar();
 
