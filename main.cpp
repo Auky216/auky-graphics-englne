@@ -41,6 +41,46 @@ void pintarLineaHorizontal(int x1,int x2,int y){
     }
 }
 
+void pintarRectangulo(int x1,int y1,int x2,int y2){
+    if (x1 >= ANCHO)
+        throw "Fuera de Rango X1";
+    if (x2 >= ANCHO)
+        throw "Fuera de Rango X2";
+
+    if (y1 >= LARGO)
+        throw "Fuera de Rango Y1";
+    
+    if (y2 >= LARGO)
+        throw "Fuera de Rango Y2";
+    
+    int diferenciaY = y2 - y1;
+    int indice1;
+    int indice2;
+
+    for(int i = 0; i <= diferenciaY; i++){
+        indice1 = (y1+i) * ANCHO + x1;
+        indice2 = (y2-i) * ANCHO + x2;
+
+        pantalla[indice1] = Color{255,0,0};
+        pantalla[indice2] = Color{255,0,0};
+
+    }
+
+    int diferenciaX = x2 - x1;
+
+    for(int i = 0; i <= diferenciaX; i++){
+        indice1 = y1 * ANCHO + (x1+i);
+        indice2 = y2 * ANCHO + (x2-i);
+
+        pantalla[indice1] = Color{255,0,0};
+        pantalla[indice2] = Color{255,0,0};
+
+    }
+    
+
+
+}
+
 void renderizar() {
     cout << "P3\n";
     cout << ANCHO << " " << LARGO << "\n";
@@ -61,7 +101,9 @@ int main() {
     
     
     */
-    pintarLineaHorizontal(200,1000,360);
+    // pintarLineaHorizontal(200,1000,360);
+
+    pintarRectangulo(200,100,800,500);
 
     renderizar();
 
