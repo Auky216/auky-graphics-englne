@@ -52,6 +52,12 @@ double funcionArista(Vector2 a, Vector2 b, Vector2 punto);
 // Devuelve false y pesos cero si el area es cero o no finita.
 bool calcularBaricentricas(Vector2 punto, Vector2 a, Vector2 b, Vector2 c, Vector3& coordenadas);
 
+// Utilidades compartidas por proyeccion, camara y clipping. O(1).
+bool esFinito(Vector3 vector);
+bool esFinito(Vector4 vector);
+Vector4 interpolarLineal(Vector4 a, Vector4 b, double t);
+
+
 double gradosARadianes(double grados);
 
 #endif

@@ -169,3 +169,23 @@ double gradosARadianes(double grados) {
     constexpr double PI = 3.14159265358979323846;
     return grados * (PI / 180.0);
 }
+
+
+bool esFinito(Vector3 vector) {
+
+    return std::isfinite(vector.x) && std::isfinite(vector.y) && std::isfinite(vector.z);
+}
+
+
+bool esFinito(Vector4 vector) {
+
+    return std::isfinite(vector.x) && std::isfinite(vector.y)
+        && std::isfinite(vector.z) && std::isfinite(vector.w);
+}
+
+
+Vector4 interpolarLineal(Vector4 a, Vector4 b, double t) {
+
+    return {(1 - t) * a.x + t * b.x, (1 - t) * a.y + t * b.y,
+            (1 - t) * a.z + t * b.z, (1 - t) * a.w + t * b.w};
+}
