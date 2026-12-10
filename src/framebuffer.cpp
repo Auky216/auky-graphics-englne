@@ -7,7 +7,7 @@
 using namespace std;
 
 static vector<Color> pantalla(
-    ANCHO * LARGO, Color{0, 0, 0}
+    ANCHO * LARGO, Colores::NEGRO
 );
 
 void pintarPixel(int x, int y, Color color) {
@@ -25,7 +25,7 @@ void pintarPixel(int x, int y, Color color) {
 
 void pintarPixelRojo(int x, int y) {
 
-    pintarPixel(x, y, Color{255, 0, 0});
+    pintarPixel(x, y, Colores::ROJO);
 }
 
 void limpiarPantalla(Color color) {

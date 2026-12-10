@@ -1,25 +1,25 @@
 #include "config.h"
-#include "type.h"
+#include "color.h"
 #include "framebuffer.h"
 #include "renderer2D.h"
 
 int main() {
 
-    limpiarPantalla(Color{0, 0, 0});
+    limpiarPantalla(Colores::NEGRO);
 
     pintarRectangulo(
         100, 100, 400, 400,
-        Color{255, 0, 0}
+        Colores::ROJO
     );
 
     pintarRectanguloRelleno(
         600, 100, 900, 400,
-        Color{0, 255, 0}
+        Colores::VERDE
     );
 
     pintarLinea(
         100, 500, 900, 800,
-        Color{0, 100, 255}
+        Colores::AZUL
     );
 
     renderizar();

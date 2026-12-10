@@ -1,7 +1,7 @@
 #ifndef FRAMEBUFFER_H
 #define FRAMEBUFFER_H
 
-#include "type.h"
+#include "color.h"
 
 void pintarPixel(int x, int y, Color color);
 

@@ -6,9 +6,7 @@
 
 using namespace std;
 
-void pintarLineaHorizontal(
-    int x1, int x2, int y, Color color
-) {
+void pintarLineaHorizontal(int x1, int x2, int y, Color color){
 
     if (x1 > x2)
         swap(x1, x2);
@@ -19,9 +17,7 @@ void pintarLineaHorizontal(
 }
 
 
-void pintarLineaVertical(
-    int x, int y1, int y2, Color color
-) {
+void pintarLineaVertical(int x, int y1, int y2, Color color){
 
     if (y1 > y2)
         swap(y1, y2);
@@ -32,11 +28,7 @@ void pintarLineaVertical(
 }
 
 
-void pintarRectangulo(
-    int x1, int y1,
-    int x2, int y2,
-    Color color
-) {
+void pintarRectangulo(int x1, int y1,int x2, int y2,Color color){
 
     pintarLineaHorizontal(x1, x2, y1, color);
     pintarLineaHorizontal(x1, x2, y2, color);
@@ -46,11 +38,7 @@ void pintarRectangulo(
 }
 
 
-void pintarRectanguloRelleno(
-    int x1, int y1,
-    int x2, int y2,
-    Color color
-) {
+void pintarRectanguloRelleno(int x1, int y1,int x2, int y2,Color color){
 
     if (x1 > x2)
         swap(x1, x2);
@@ -70,11 +58,7 @@ void pintarRectanguloRelleno(
 
 
 // Algoritmo DDA
-void pintarLinea(
-    int x1, int y1,
-    int x2, int y2,
-    Color color
-) {
+void pintarLinea(int x1, int y1,int x2, int y2,Color color){
 
     int deltaX = x2 - x1;
     int deltaY = y2 - y1;
@@ -98,11 +82,7 @@ void pintarLinea(
 
     for (int i = 0; i <= numeroPasos; i++) {
 
-        pintarPixel(
-            int(round(x)),
-            int(round(y)),
-            color
-        );
+        pintarPixel(int(round(x)),int(round(y)),color);
 
         x += incrementoX;
         y += incrementoY;

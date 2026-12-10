@@ -8,6 +8,4 @@ g++ -std=c++17 -Wall -Wextra -O2 -Iinclude main.cpp src/*.cpp -o renderer
 
 open output.ppm
 
-ope
-
 echo "Render generado correctamente"
