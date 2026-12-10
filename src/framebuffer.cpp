@@ -10,22 +10,26 @@ static vector<Color> pantalla(
     ANCHO * LARGO, Colores::NEGRO
 );
 
+bool dentroDePantalla(int x, int y) {
+
+    return x >= 0 && x < ANCHO && y >= 0 && y < LARGO;
+}
+
 void pintarPixel(int x, int y, Color color) {
 
-    if (x < 0 || x >= ANCHO)
-        return;
-
-    if (y < 0 || y >= LARGO)
+    if (!dentroDePantalla(x, y))
         return;
 
     int indice = y * ANCHO + x;
-
     pantalla[indice] = color;
 }
 
-void pintarPixelRojo(int x, int y) {
+Color obtenerPixel(int x, int y) {
 
-    pintarPixel(x, y, Colores::ROJO);
+    if (!dentroDePantalla(x, y))
+        return Colores::NEGRO;
+
+    return pantalla[y * ANCHO + x];
 }
 
 void limpiarPantalla(Color color) {
