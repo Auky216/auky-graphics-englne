@@ -226,11 +226,16 @@ void probarPPM() {
     assert(!(entrada >> sobrante));
 }
 
+// Pruebas adicionales de matrices, transformaciones y geometria 3D.
+void probarFundamentos3D();
+
+
 int main() {
     probarFramebuffer();
     probarLineas();
     probarTriangulos();
     probarMatematicas();
     probarPPM();
+    probarFundamentos3D();
     cout << "Todas las pruebas pasaron.\n";
 }

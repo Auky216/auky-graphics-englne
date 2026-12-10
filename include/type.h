@@ -18,6 +18,23 @@ struct Vector3 {
     double z;
 };
 
+struct Vector4 {
+    double x;
+    double y;
+    double z;
+    double w;
+};
+
+// Almacenamiento por filas: elementos[fila][columna]. Inicializacion a cero.
+// Vectores columna: resultado = matriz * vector; A * B aplica primero B.
+struct Matrix3 {
+    double elementos[3][3] = {};
+};
+
+struct Matrix4 {
+    double elementos[4][4] = {};
+};
+
 struct Esfera {
     Vector3 centro;
     double radio;

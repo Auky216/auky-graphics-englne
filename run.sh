@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 
 if [ "${1:-}" = "--pruebas" ]; then
-    g++ -std=c++17 -Wall -Wextra -O2 -Iinclude tests/pruebas.cpp src/*.cpp -o /tmp/auky-pruebas
+    g++ -std=c++17 -Wall -Wextra -O2 -Iinclude tests/*.cpp src/*.cpp -o /tmp/auky-pruebas
     /tmp/auky-pruebas
     exit 0
 fi
