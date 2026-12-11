@@ -10,3 +10,6 @@
 - Mantener una arquitectura sencilla y educativa, sin duplicar tipos ni funciones.
 - Mantener el README limitado a la descripcion breve solicitada por el usuario.
 - Verificar cambios de codigo con -std=c++17 -Wall -Wextra y las pruebas existentes. No realizar commits automaticamente.
+- Mantener iluminacion, normales y direccion hacia la luz en espacio mundo. Usar la inversa transpuesta para normales y correccion de perspectiva para atributos; Z NDC sigue siendo afin en pantalla.
+- Compartir clipping, viewport y rasterizacion entre camara y sombras. No calcular iluminacion en la pasada de profundidad.
+- Documentar detalles tecnicos y mediciones en docs/, conservando el README breve. Medir sin escritura de PPM y no afirmar mejoras de rendimiento sin comparativas medidas.

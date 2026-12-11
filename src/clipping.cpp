@@ -12,7 +12,8 @@ namespace {
 
 bool verticeValido(const VerticeClip& vertice) {
 
-    return esFinito(vertice.posicion) && esFinito(vertice.atributo);
+    return esFinito(vertice.posicion) && esFinito(vertice.atributo) && esFinito(vertice.normal)
+        && esFinito(vertice.ambiental) && esFinito(vertice.difusa) && esFinito(vertice.especular);
 }
 
 
@@ -47,10 +48,11 @@ bool mismaPosicion(const VerticeClip& a, const VerticeClip& b) {
 }
 
 
-void agregarVertice(vector<VerticeClip>& vertices, const VerticeClip& vertice) {
+void agregarVertice(PoligonoClip& poligono, const VerticeClip& vertice) {
 
-    if (vertices.empty() || !mismaPosicion(vertices.back(), vertice))
-        vertices.push_back(vertice);
+    if (poligono.cantidad < poligono.vertices.size()
+        && (poligono.cantidad == 0 || !mismaPosicion(poligono.vertices[poligono.cantidad - 1], vertice)))
+        poligono.vertices[poligono.cantidad++] = vertice;
 }
 
 }
@@ -92,6 +94,10 @@ bool intersectarPlano(const VerticeClip& a, const VerticeClip& b, Vector4 plano,
         return false;
     VerticeClip interseccion = {interpolarLineal(primero.posicion, segundo.posicion, parametro),
                                interpolarLineal(primero.atributo, segundo.atributo, parametro)};
+    interseccion.normal = interpolarLineal(primero.normal, segundo.normal, parametro);
+    interseccion.ambiental = interpolarLineal(primero.ambiental, segundo.ambiental, parametro);
+    interseccion.difusa = interpolarLineal(primero.difusa, segundo.difusa, parametro);
+    interseccion.especular = interpolarLineal(primero.especular, segundo.especular, parametro);
     if (!verticeValido(interseccion))
         return false;
     resultado = interseccion;
@@ -129,19 +135,24 @@ bool recortarSegmento(VerticeClip& a, VerticeClip& b) {
 }
 
 
-vector<VerticeClip> recortarTriangulo(VerticeClip a, VerticeClip b, VerticeClip c) {
+PoligonoClip recortarTrianguloFijo(VerticeClip a, VerticeClip b, VerticeClip c) {
 
     if (!verticeValido(a) || !verticeValido(b) || !verticeValido(c))
         return {};
-    vector<VerticeClip> vertices = {a, b, c};
+    PoligonoClip vertices;
+    vertices.vertices[0] = a;
+    vertices.vertices[1] = b;
+    vertices.vertices[2] = c;
+    vertices.cantidad = 3;
     const auto& planos = planosVision();
-    for (size_t i = 0; i < planos.size() && !vertices.empty(); i++) {
-        vector<VerticeClip> salida;
-        VerticeClip anterior = vertices.back();
+    for (size_t i = 0; i < planos.size() && vertices.cantidad != 0; i++) {
+        PoligonoClip salida;
+        VerticeClip anterior = vertices.vertices[vertices.cantidad - 1];
         double distanciaAnterior = evaluarPlano(anterior.posicion, planos[i]);
         if (!isfinite(distanciaAnterior))
             return {};
-        for (const VerticeClip& actual : vertices) {
+        for (size_t indice = 0; indice < vertices.cantidad; indice++) {
+            const VerticeClip& actual = vertices.vertices[indice];
             double distanciaActual = evaluarPlano(actual.posicion, planos[i]);
             if (!isfinite(distanciaActual))
                 return {};
@@ -157,11 +168,18 @@ vector<VerticeClip> recortarTriangulo(VerticeClip a, VerticeClip b, VerticeClip 
             anterior = actual;
             distanciaAnterior = distanciaActual;
         }
-        if (salida.size() > 1 && mismaPosicion(salida.front(), salida.back()))
-            salida.pop_back();
+        if (salida.cantidad > 1 && mismaPosicion(salida.vertices[0], salida.vertices[salida.cantidad - 1]))
+            salida.cantidad--;
         vertices = std::move(salida);
     }
-    if (vertices.size() < 3)
+    if (vertices.cantidad < 3)
         return {};
     return vertices;
+}
+
+
+vector<VerticeClip> recortarTriangulo(VerticeClip a, VerticeClip b, VerticeClip c) {
+
+    PoligonoClip poligono = recortarTrianguloFijo(a, b, c);
+    return {poligono.vertices.begin(), poligono.vertices.begin() + poligono.cantidad};
 }

@@ -29,4 +29,9 @@ Malla generarEsfera(double radio, int sectores = 24, int franjas = 12);
 // No exige que sea cerrada ni comprueba por si sola su orientacion exterior.
 bool validarMalla(const Malla& malla);
 
+// O(1). Normal unitaria; triangulo degenerado/no finito devuelve cero.
+Vector3 calcularNormalCara(Vector3 a, Vector3 b, Vector3 c);
+// O(vertices + triangulos), ponderacion por area. Ignora indices/caras invalidas.
+void calcularNormalesVertices(Malla& malla);
+
 #endif

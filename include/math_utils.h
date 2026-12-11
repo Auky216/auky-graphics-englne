@@ -58,6 +58,9 @@ bool esFinito(Vector4 vector);
 Vector4 interpolarLineal(Vector4 a, Vector4 b, double t);
 
 
+Vector3 multiplicarComponentes(Vector3 a, Vector3 b);
+
+
 double gradosARadianes(double grados);
 
 #endif

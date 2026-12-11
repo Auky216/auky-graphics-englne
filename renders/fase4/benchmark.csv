@@ -1,0 +1,5 @@
+modo,resolucion,sombra_ms,transformacion_ms,rasterizacion_ms,iluminacion_ms,total_frio_ms,total_cache_ms,fragmentos,consultas_sombra
+sin_sombras,1024,0.000,0.391,13.341,30.956,45.495,45.056,610772,0
+basico,1024,3.774,0.389,13.309,47.968,66.229,62.526,610772,591419
+pcf3,1024,4.058,0.394,13.439,49.760,68.778,64.287,610772,591419
+pcf5,1024,3.567,0.389,13.357,53.970,72.083,68.655,610772,591419

@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include "config.h"
 #include "math_utils.h"
@@ -49,7 +50,7 @@ void recorrerSegmento(Vector2 a, Vector2 b, Visitante visitar) {
 // Muestreo en centros enteros, regla superior-izquierda, ambas orientaciones.
 // O(area del bounding box recortado), memoria O(1). Pesos en el orden original a,b,c.
 template <typename Visitante>
-void recorrerTriangulo(Vector2 a, Vector2 b, Vector2 c, Visitante visitar) {
+void recorrerTriangulo(Vector2 a, Vector2 b, Vector2 c, int ancho, int alto, Visitante visitar) {
 
     if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(b.x)
         || !std::isfinite(b.y) || !std::isfinite(c.x) || !std::isfinite(c.y))
@@ -65,21 +66,35 @@ void recorrerTriangulo(Vector2 a, Vector2 b, Vector2 c, Visitante visitar) {
 
     // Recortar en double antes de convertir evita desbordamientos de int.
     double minimoX = std::max(0.0, std::ceil(std::min({a.x, b.x, c.x})));
-    double maximoX = std::min(ANCHO - 1.0, std::floor(std::max({a.x, b.x, c.x})));
+    double maximoX = std::min(ancho - 1.0, std::floor(std::max({a.x, b.x, c.x})));
     double minimoY = std::max(0.0, std::ceil(std::min({a.y, b.y, c.y})));
-    double maximoY = std::min(LARGO - 1.0, std::floor(std::max({a.y, b.y, c.y})));
+    double maximoY = std::min(alto - 1.0, std::floor(std::max({a.y, b.y, c.y})));
     if (minimoX > maximoX || minimoY > maximoY)
         return;
 
     bool incluirAB = esAristaSuperiorIzquierda(a, b);
     bool incluirBC = esAristaSuperiorIzquierda(b, c);
     bool incluirCA = esAristaSuperiorIzquierda(c, a);
+    double incrementoAB = a.y - b.y;
+    double incrementoBC = b.y - c.y;
+    double incrementoCA = c.y - a.y;
+    double escala = std::max({1.0, std::abs(a.x), std::abs(a.y), std::abs(b.x),
+                               std::abs(b.y), std::abs(c.x), std::abs(c.y)});
+    double margenError = 128 * std::numeric_limits<double>::epsilon() * escala * escala;
     for (int y = int(minimoY); y <= int(maximoY); y++) {
+        Vector2 inicio = {minimoX, double(y)};
+        double valorAB = funcionArista(a, b, inicio);
+        double valorBC = funcionArista(b, c, inicio);
+        double valorCA = funcionArista(c, a, inicio);
         for (int x = int(minimoX); x <= int(maximoX); x++) {
             Vector2 punto = {double(x), double(y)};
-            double aristaAB = funcionArista(a, b, punto);
-            double aristaBC = funcionArista(b, c, punto);
-            double aristaCA = funcionArista(c, a, punto);
+            // Incrementos por pixel; cerca de cero evaluar exactamente conserva las aristas compartidas.
+            double aristaAB = std::abs(valorAB) <= margenError ? funcionArista(a, b, punto) : valorAB;
+            double aristaBC = std::abs(valorBC) <= margenError ? funcionArista(b, c, punto) : valorBC;
+            double aristaCA = std::abs(valorCA) <= margenError ? funcionArista(c, a, punto) : valorCA;
+            valorAB += incrementoAB;
+            valorBC += incrementoBC;
+            valorCA += incrementoCA;
             if (cubreMuestra(aristaAB, incluirAB) && cubreMuestra(aristaBC, incluirBC)
                 && cubreMuestra(aristaCA, incluirCA)) {
                 Vector3 pesos = {aristaBC / area, aristaCA / area, aristaAB / area};
@@ -89,6 +104,14 @@ void recorrerTriangulo(Vector2 a, Vector2 b, Vector2 c, Visitante visitar) {
             }
         }
     }
+}
+
+
+// Interfaz original para el framebuffer RGB.
+template <typename Visitante>
+void recorrerTriangulo(Vector2 a, Vector2 b, Vector2 c, Visitante visitar) {
+
+    recorrerTriangulo(a, b, c, ANCHO, LARGO, visitar);
 }
 
 }

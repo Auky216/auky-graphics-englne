@@ -2,6 +2,7 @@
 #define FRAMEBUFFER_H
 
 #include "color.h"
+#include <iosfwd>
 
 // O(1). La validacion se centraliza aqui.
 bool dentroDePantalla(int x, int y);
@@ -17,5 +18,6 @@ void limpiarPantalla(Color color);
 
 // O(ANCHO * LARGO). Escribe PPM P3 en la salida estandar.
 void renderizar();
+void renderizar(std::ostream& salida);
 
 #endif

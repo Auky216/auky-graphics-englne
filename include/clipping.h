@@ -2,12 +2,17 @@
 #define CLIPPING_H
 
 #include <vector>
+#include <array>
 #include "type.h"
 
 struct VerticeClip {
     Vector4 posicion;
-    // Tres atributos genericos, interpolados antes de dividir por w.
-    Vector3 atributo = {0, 0, 0};
+    // Atributos interpolados con el mismo parametro antes de dividir por w.
+    Vector3 atributo = {0, 0, 0}; // Posicion mundo en la pasada de camara.
+    Vector3 normal = {0, 0, 0};
+    Vector3 ambiental = {0, 0, 0};
+    Vector3 difusa = {0, 0, 0};
+    Vector3 especular = {0, 0, 0};
 };
 
 
@@ -29,5 +34,13 @@ bool recortarSegmento(VerticeClip& a, VerticeClip& b);
 // Numero de planos y vertices acotado para un triangulo: O(1).
 // El renderer triangula el poligono en abanico despues del clipping.
 std::vector<VerticeClip> recortarTriangulo(VerticeClip a, VerticeClip b, VerticeClip c);
+
+// Hasta 3 + 6 vertices; capacidad holgada fija para eliminar malloc por triangulo.
+struct PoligonoClip {
+    std::array<VerticeClip, 12> vertices;
+    std::size_t cantidad = 0;
+};
+
+PoligonoClip recortarTrianguloFijo(VerticeClip a, VerticeClip b, VerticeClip c);
 
 #endif

@@ -31,4 +31,9 @@ Matrix4 componerTransformacion(const Transformacion& transformacion);
 Vector3 transformarPunto(const Matrix4& matriz, Vector3 punto);
 Vector3 transformarDireccion(const Matrix4& matriz, Vector3 direccion);
 
+// O(1). Inversa transpuesta del bloque lineal, calculada una vez por objeto.
+// false si singular/no finita; no modifica resultado. Nunca aplica traslacion.
+bool crearMatrizNormal(const Matrix4& modelo, Matrix3& resultado);
+Vector3 transformarNormal(Vector3 normal, const Matrix3& matrizNormal);
+
 #endif

@@ -83,8 +83,16 @@ bool dividirPerspectiva(Vector4 posicion, Vector3& normalizada, double& inversoW
 
 bool transformarViewport(Vector3 normalizada, Vector3& pantalla) {
 
-    Vector3 punto = {(normalizada.x + 1) * (ANCHO - 1) / 2.0,
-                     (1 - normalizada.y) * (LARGO - 1) / 2.0, normalizada.z};
+    return transformarViewport(normalizada, ANCHO, LARGO, pantalla);
+}
+
+
+bool transformarViewport(Vector3 normalizada, int ancho, int alto, Vector3& pantalla) {
+
+    if (ancho <= 0 || alto <= 0)
+        return false;
+    Vector3 punto = {(normalizada.x + 1) * (ancho - 1) / 2.0,
+                     (1 - normalizada.y) * (alto - 1) / 2.0, normalizada.z};
     if (!esFinito(punto))
         return false;
     pantalla = punto;

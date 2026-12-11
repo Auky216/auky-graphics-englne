@@ -1,6 +1,7 @@
 #include <cmath>
 
 #include "transform.h"
+#include "math_utils.h"
 
 Matrix4 matrizTraslacion(Vector3 posicion) {
 
@@ -82,4 +83,25 @@ Vector3 transformarDireccion(const Matrix4& matriz, Vector3 direccion) {
 
     Vector4 resultado = multiplicar(matriz, Vector4{direccion.x, direccion.y, direccion.z, 0});
     return {resultado.x, resultado.y, resultado.z};
+}
+
+
+bool crearMatrizNormal(const Matrix4& modelo, Matrix3& resultado) {
+
+    Matrix3 lineal, inversa;
+    for (int fila = 0; fila < 3; fila++) {
+        for (int columna = 0; columna < 3; columna++)
+            lineal.elementos[fila][columna] = modelo.elementos[fila][columna];
+    }
+    if (!invertir(lineal, inversa))
+        return false;
+    resultado = transponer(inversa);
+    return true;
+}
+
+
+Vector3 transformarNormal(Vector3 normal, const Matrix3& matrizNormal) {
+
+    Vector3 resultado = multiplicar(matrizNormal, normal);
+    return esFinito(resultado) ? normalizar(resultado) : Vector3{0, 0, 0};
 }

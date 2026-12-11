@@ -189,3 +189,9 @@ Vector4 interpolarLineal(Vector4 a, Vector4 b, double t) {
     return {(1 - t) * a.x + t * b.x, (1 - t) * a.y + t * b.y,
             (1 - t) * a.z + t * b.z, (1 - t) * a.w + t * b.w};
 }
+
+
+Vector3 multiplicarComponentes(Vector3 a, Vector3 b) {
+
+    return {a.x * b.x, a.y * b.y, a.z * b.z};
+}

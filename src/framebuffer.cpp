@@ -12,7 +12,7 @@ static vector<Color> pantalla(
 
 bool dentroDePantalla(int x, int y) {
 
-    return x >= 0 && x < ANCHO && y >= 0 && y < LARGO;
+    return coordenadasValidas(x, y, ANCHO, LARGO);
 }
 
 void pintarPixel(int x, int y, Color color) {
@@ -39,16 +39,22 @@ void limpiarPantalla(Color color) {
     }
 }
 
-void renderizar() {
+void renderizar(ostream& salida) {
 
-    cout << "P3\n";
-    cout << ANCHO << " " << LARGO << "\n";
-    cout << "255\n";
+    salida << "P3\n";
+    salida << ANCHO << " " << LARGO << "\n";
+    salida << "255\n";
 
     for (int i = 0; i < ANCHO * LARGO; i++) {
 
-        cout << pantalla[i].rojo << " "
+        salida << pantalla[i].rojo << " "
              << pantalla[i].verde << " "
              << pantalla[i].azul << "\n";
     }
+}
+
+
+void renderizar() {
+
+    renderizar(cout);
 }

@@ -229,6 +229,7 @@ void probarPPM() {
 // Pruebas adicionales de matrices, transformaciones y geometria 3D.
 void probarFundamentos3D();
 void probarPipeline3D();
+void probarIluminacionSombras();
 
 
 int main() {
@@ -239,5 +240,6 @@ int main() {
     probarPPM();
     probarFundamentos3D();
     probarPipeline3D();
+    probarIluminacionSombras();
     cout << "Todas las pruebas pasaron.\n";
 }

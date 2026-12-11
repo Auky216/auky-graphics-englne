@@ -71,6 +71,7 @@ Malla generarPlano(double ancho, double profundidad) {
     agregarCara(malla, 0, 1, 2, 3);
     if (!validarMalla(malla))
         return {};
+    calcularNormalesVertices(malla);
     return malla;
 }
 
@@ -82,6 +83,7 @@ Malla generarCubo(double lado) {
 
     double mitad = lado / 2;
     Malla malla;
+    malla.normalesPorCara = true;
     malla.vertices = {{{-mitad, -mitad, -mitad}}, {{mitad, -mitad, -mitad}},
                       {{mitad, mitad, -mitad}}, {{-mitad, mitad, -mitad}},
                       {{-mitad, -mitad, mitad}}, {{mitad, -mitad, mitad}},
@@ -94,6 +96,7 @@ Malla generarCubo(double lado) {
     agregarCara(malla, 3, 7, 6, 2);
     if (!validarMalla(malla))
         return {};
+    calcularNormalesVertices(malla);
     return malla;
 }
 
@@ -106,6 +109,7 @@ Malla generarPiramide(double ancho, double profundidad, double altura) {
     double mitadX = ancho / 2;
     double mitadZ = profundidad / 2;
     Malla malla;
+    malla.normalesPorCara = true;
     malla.vertices = {{{-mitadX, 0, -mitadZ}}, {{-mitadX, 0, mitadZ}},
                       {{mitadX, 0, mitadZ}}, {{mitadX, 0, -mitadZ}}, {{0, altura, 0}}};
     agregarCara(malla, 0, 3, 2, 1);
@@ -115,6 +119,7 @@ Malla generarPiramide(double ancho, double profundidad, double altura) {
     agregarTriangulo(malla, 3, 0, 4);
     if (!validarMalla(malla))
         return {};
+    calcularNormalesVertices(malla);
     return malla;
 }
 
@@ -167,5 +172,42 @@ Malla generarEsfera(double radio, int sectores, int franjas) {
     }
     if (!validarMalla(malla))
         return {};
+    calcularNormalesVertices(malla);
+    for (Vertice& vertice : malla.vertices) {
+        vertice.normal = normalizar(vertice.posicion);
+    }
     return malla;
+}
+
+
+Vector3 calcularNormalCara(Vector3 a, Vector3 b, Vector3 c) {
+
+    Vector3 normal = productoCruzado(restar(b, a), restar(c, a));
+    if (!esFinito(normal))
+        return {0, 0, 0};
+    return normalizar(normal);
+}
+
+
+void calcularNormalesVertices(Malla& malla) {
+
+    for (Vertice& vertice : malla.vertices)
+        vertice.normal = {0, 0, 0};
+    malla.normalesCaras.assign(malla.triangulos.size(), Vector3{0, 0, 0});
+    for (size_t cara = 0; cara < malla.triangulos.size(); cara++) {
+        const Triangulo& triangulo = malla.triangulos[cara];
+        size_t a = triangulo.indices[0], b = triangulo.indices[1], c = triangulo.indices[2];
+        if (a >= malla.vertices.size() || b >= malla.vertices.size() || c >= malla.vertices.size())
+            continue;
+        // El modulo del producto cruzado es el doble del area de la cara.
+        Vector3 normal = productoCruzado(restar(malla.vertices[b].posicion, malla.vertices[a].posicion),
+                                         restar(malla.vertices[c].posicion, malla.vertices[a].posicion));
+        if (!esFinito(normal))
+            continue;
+        malla.normalesCaras[cara] = normalizar(normal);
+        for (size_t indice : triangulo.indices)
+            malla.vertices[indice].normal = sumar(malla.vertices[indice].normal, normal);
+    }
+    for (Vertice& vertice : malla.vertices)
+        vertice.normal = normalizar(vertice.normal);
 }

@@ -17,5 +17,6 @@ bool dividirPerspectiva(Vector4 posicion, Vector3& normalizada, double& inversoW
 // O(1). NDC -> centros de pixeles [0, ANCHO-1], [0, LARGO-1]. Invierte Y.
 // Z no cambia. Admite NDC exteriores, pero rechaza resultados no finitos.
 bool transformarViewport(Vector3 normalizada, Vector3& pantalla);
+bool transformarViewport(Vector3 normalizada, int ancho, int alto, Vector3& pantalla);
 
 #endif
